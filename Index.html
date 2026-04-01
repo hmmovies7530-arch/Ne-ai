@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexAI — 500+ AI Tools in One Place</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#050a1a;color:#fff;overflow-x:hidden;}
+
+/* SPACE BACKGROUND */
+.space-bg{position:fixed;inset:0;z-index:0;
+background:radial-gradient(ellipse at 20% 50%,rgba(0,100,255,0.15) 0%,transparent 60%),
+radial-gradient(ellipse at 80% 20%,rgba(100,0,255,0.1) 0%,transparent 50%),
+radial-gradient(ellipse at 50% 100%,rgba(0,200,100,0.08) 0%,transparent 50%),
+linear-gradient(180deg,#050a1a 0%,#080d1f 50%,#050a14 100%);}
+.stars{position:fixed;inset:0;z-index:0;}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(–d) infinite;}
+@keyframes twinkle{0%,100%{opacity:0.1}50%{opacity:var(–o)}}
+.glow-line{position:fixed;bottom:0;left:0;right:0;height:200px;z-index:0;
+background:linear-gradient(0deg,rgba(0,255,150,0.06) 0%,transparent 100%);}
+.aurora{position:fixed;bottom:0;left:0;right:0;height:300px;z-index:0;
+background:linear-gradient(180deg,transparent 0%,rgba(0,50,200,0.05) 50%,rgba(0,200,100,0.08) 100%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,10,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#00d4ff,#00f5a0);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;color:#000;}
+.logo-text{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,#00d4ff,#00f5a0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s;padding-bottom:2px;}
+.nav-links a.active{color:#fff;border-bottom:2px solid #00d4ff;}
+.nav-links a:hover{color:#fff;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.btn-signin{background:linear-gradient(135deg,#1a3a6e,#2a5aae);color:#fff;border:1px solid rgba(100,150,255,0.3);border-radius:8px;padding:8px 20px;font-weight:600;font-size:0.88rem;cursor:pointer;font-family:‘Inter’,sans-serif;transition:all 0.2s;}
+.btn-signin:hover{background:linear-gradient(135deg,#2a5aae,#3a7aee);}
+
+/* MAIN */
+main{position:relative;z-index:1;padding-top:70px;}
+
+/* HERO */
+.hero{text-align:center;padding:60px 20px 50px;max-width:900px;margin:0 auto;}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.15;margin-bottom:14px;
+background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,0.85) 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:rgba(255,255,255,0.6);font-size:1rem;margin-bottom:32px;}
+.search-box{display:flex;max-width:620px;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.4);}
+.search-box input{flex:1;padding:15px 20px;border:none;outline:none;font-size:0.95rem;font-family:‘Inter’,sans-serif;color:#111;background:transparent;}
+.search-box input::placeholder{color:#999;}
+.search-box button{background:linear-gradient(135deg,#00b894,#00d4aa);color:#fff;border:none;padding:15px 28px;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:‘Inter’,sans-serif;transition:opacity 0.2s;}
+.search-box button:hover{opacity:0.9;}
+
+/* TRENDING SECTION */
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+.trending-section{padding:0 0 48px;}
+.trending-box{background:rgba(15,25,60,0.7);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;backdrop-filter:blur(10px);}
+.trending-tabs{display:flex;gap:0;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.t-tab{display:flex;align-items:center;gap:7px;padding:10px 20px;cursor:pointer;font-size:0.88rem;font-weight:600;color:rgba(255,255,255,0.5);border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.t-tab.active{color:#fff;border-bottom-color:#00d4ff;}
+.t-tab:hover{color:rgba(255,255,255,0.8);}
+.trending-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.t-card{border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s;font-weight:600;font-size:0.88rem;}
+.t-card:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.t-card-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+
+/* COLORS */
+.c1{background:linear-gradient(135deg,#4a1fa8,#6b35d1);}
+.c2{background:linear-gradient(135deg,#c0180c,#e02020);}
+.c3{background:linear-gradient(135deg,#1a3a8f,#2a5adf);}
+.c4{background:linear-gradient(135deg,#c0180c,#e02020);}
+.c5{background:linear-gradient(135deg,#1565c0,#1e88e5);}
+.c6{background:linear-gradient(135deg,#2e7d32,#43a047);}
+.c7{background:linear-gradient(135deg,#6a1b9a,#9c27b0);}
+.c8{background:linear-gradient(135deg,#e65100,#ff7043);}
+.c9{background:linear-gradient(135deg,#1a237e,#3949ab);}
+
+/* CATEGORIES */
+.section-title{text-align:center;font-size:1.5rem;font-weight:800;margin-bottom:20px;position:relative;}
+.section-title::before{content:’’;position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;width:60px;height:2px;background:linear-gradient(90deg,#00d4ff,#00f5a0);}
+.cat-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.cat-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:10px 20px;cursor:pointer;font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.75);transition:all 0.2s;}
+.cat-pill:hover,.cat-pill.active{background:rgba(0,212,255,0.12);border-color:rgba(0,212,255,0.4);color:#00d4ff;}
+.cat-pill img{width:20px;height:20px;border-radius:4px;}
+
+/* FEATURED TOOLS */
+.featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px;}
+.feat-card{border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden;}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.5);}
+.feat-card::before{content:’’;position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.4) 100%);border-radius:14px;}
+.feat-icon{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;position:relative;z-index:1;}
+.feat-name{font-size:0.95rem;font-weight:700;margin-bottom:5px;position:relative;z-index:1;}
+.feat-desc{font-size:0.75rem;color:rgba(255,255,255,0.65);margin-bottom:14px;position:relative;z-index:1;}
+.feat-btn{background:linear-gradient(135deg,#00b894,#00d4aa);color:#fff;border:none;border-radius:7px;padding:8px 22px;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:‘Inter’,sans-serif;transition:opacity 0.2s;position:relative;z-index:1;width:100%;}
+.feat-btn:hover{opacity:0.9;}
+.feat-btn.purple{background:linear-gradient(135deg,#6a1b9a,#9c27b0);}
+
+/* TOOL GENERATOR PAGE */
+.gen-page{display:none;position:fixed;inset:0;z-index:200;background:rgba(5,10,26,0.97);backdrop-filter:blur(20px);overflow-y:auto;}
+.gen-page.open{display:flex;align-items:flex-start;justify-content:center;padding:80px 20px 40px;animation:fadeUp 0.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.gen-container{width:100%;max-width:680px;}
+.gen-back{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.5);font-size:0.85rem;cursor:pointer;margin-bottom:24px;background:none;border:none;font-family:‘Inter’,sans-serif;transition:color 0.2s;}
+.gen-back:hover{color:#fff;}
+.gen-card{background:rgba(15,25,60,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:32px;backdrop-filter:blur(10px);}
+.gen-icon{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:16px;}
+.gen-title{font-size:1.5rem;font-weight:800;margin-bottom:6px;}
+.gen-desc{color:rgba(255,255,255,0.5);font-size:0.88rem;margin-bottom:24px;}
+.gen-label{font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;display:block;}
+.gen-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:13px 16px;color:#fff;font-size:0.9rem;font-family:‘Inter’,sans-serif;outline:none;resize:vertical;min-height:90px;transition:border-color 0.2s;margin-bottom:14px;}
+.gen-input:focus{border-color:rgba(0,212,255,0.4);}
+.gen-input::placeholder{color:rgba(255,255,255,0.25);}
+.gen-row{display:flex;gap:10px;margin-bottom:16px;}
+.gen-select{flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:0.86rem;font-family:‘Inter’,sans-serif;outline:none;cursor:pointer;}
+.gen-select option{background:#0d1a3a;color:#fff;}
+.gen-btn{width:100%;background:linear-gradient(135deg,#00b894,#00cce0);color:#fff;border:none;border-radius:11px;padding:14px;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:‘Inter’,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.2s;margin-bottom:20px;}
+.gen-btn:hover{opacity:0.9;}
+.gen-btn:disabled{opacity:0.5;cursor:not-allowed;}
+.output-card{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:14px;padding:20px;display:none;}
+.output-card.show{display:block;animation:fadeUp 0.3s ease;}
+.output-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.output-label2{font-size:0.72rem;font-weight:700;color:#00d4ff;text-transform:uppercase;letter-spacing:0.8px;}
+.output-text{font-size:0.9rem;line-height:1.75;color:#e8eaf0;white-space:pre-wrap;margin-bottom:16px;}
+.output-btns{display:flex;gap:8px;}
+.btn-copy{background:linear-gradient(135deg,#00b894,#00d4aa);color:#fff;border:none;border-radius:8px;padding:9px 20px;font-weight:700;font-size:0.82rem;cursor:pointer;font-family:‘Inter’,sans-serif;}
+.btn-again{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:8px;padding:9px 16px;font-weight:500;font-size:0.82rem;cursor:pointer;font-family:‘Inter’,sans-serif;}
+.rec-box{margin-top:16px;padding:14px;background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.15);border-radius:11px;}
+.rec-title{font-size:0.72rem;font-weight:700;color:#a78bfa;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.8px;}
+.rec-chips{display:flex;gap:7px;flex-wrap:wrap;}
+.rec-chip{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);border-radius:100px;padding:5px 13px;font-size:0.75rem;font-weight:500;color:#a78bfa;cursor:pointer;transition:all 0.15s;}
+.rec-chip:hover{background:rgba(167,139,250,0.2);}
+
+/* SPINNER */
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* FOOTER */
+footer{text-align:center;padding:32px 20px;color:rgba(255,255,255,0.3);font-size:0.8rem;border-top:1px solid rgba(255,255,255,0.06);position:relative;z-index:1;}
+footer span{color:#00d4ff;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav{padding:12px 16px;}
+.nav-links{display:none;}
+.trending-grid{grid-template-columns:1fr;}
+.featured-grid{grid-template-columns:repeat(2,1fr);}
+.gen-row{flex-direction:column;}
+.hero h1{font-size:1.8rem;}
+}
+@media(max-width:480px){
+.featured-grid{grid-template-columns:1fr 1fr;}
+.feat-card{padding:16px 12px;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- SPACE BG -->
+
+<div class="space-bg"></div>
+<div class="stars" id="stars"></div>
+<div class="glow-line"></div>
+<div class="aurora"></div>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">N</div>
+    <div class="logo-text">NexAI</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-signin">Sign In</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <h1>500+ AI Tools in One Place</h1>
+    <p>The Best Free AI Tools for Every Task!</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder='Try: "Write a blog title"' onkeypress="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">Search</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+```
+<!-- TRENDING -->
+<div class="trending-section">
+  <div class="trending-box">
+    <div class="trending-tabs">
+      <div class="t-tab active" onclick="switchTab(this,'trending')">🚀 Trending Tools</div>
+      <div class="t-tab" onclick="switchTab(this,'popular')">✨ Popular & Free</div>
+      <div class="t-tab" onclick="switchTab(this,'most')">⭐ Most Used Today</div>
+    </div>
+    <div class="trending-grid" id="trendingGrid"></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div style="margin-bottom:40px">
+  <div class="section-title" style="margin-bottom:28px">Browse by Categories</div>
+  <div class="cat-pills">
+    <div class="cat-pill active" onclick="filterCat(this,'all')">✍️ Writing Tools</div>
+    <div class="cat-pill" onclick="filterCat(this,'image')">🎨 Image Tools</div>
+    <div class="cat-pill" onclick="filterCat(this,'video')">🎬 Video Tools</div>
+    <div class="cat-pill" onclick="filterCat(this,'student')">🎓 Student Tools</div>
+    <div class="cat-pill" onclick="filterCat(this,'business')">💼 Business Tools</div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div style="margin-bottom:60px">
+  <div class="section-title" style="margin-bottom:28px">Featured AI Tools</div>
+  <div class="featured-grid" id="featuredGrid"></div>
+</div>
+```
+
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 <span>NexAI</span> — 500+ AI Tools in One Place 🌍</p>
+</footer>
+
+<!-- GENERATOR PAGE -->
+
+<div class="gen-page" id="genPage">
+  <div class="gen-container">
+    <button class="gen-back" onclick="closeTool()">← Back to Tools</button>
+    <div class="gen-card">
+      <div class="gen-icon" id="genIcon"></div>
+      <div class="gen-title" id="genTitle"></div>
+      <div class="gen-desc" id="genDesc"></div>
+      <div id="genForm"></div>
+      <button class="gen-btn" id="genBtnMain" onclick="runGenerate()">✨ Generate</button>
+      <div class="output-card" id="outputCard">
+        <div class="output-header">
+          <span class="output-label2">✨ Result</span>
+          <span style="font-size:0.7rem;color:rgba(255,255,255,0.3)" id="outputMeta"></span>
+        </div>
+        <div class="output-text" id="outputText"></div>
+        <div class="output-btns">
+          <button class="btn-copy" onclick="copyText()">📋 Copy</button>
+          <button class="btn-again" onclick="runGenerate()">🔄 Generate Again</button>
+        </div>
+        <div class="rec-box" id="recBox" style="display:none">
+          <div class="rec-title">💡 Also Try:</div>
+          <div class="rec-chips" id="recChips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// STARS
+const starsEl=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2.5+0.5;
+  s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.3+Math.random()*0.7}`;
+  starsEl.appendChild(s);
+}
+
+// TOOLS DATA
+const tools=[
+  {id:'caption',name:'Instagram Caption Gen',icon:'📸',color:'linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)',desc:'Create perfect captions',cat:'writing',builtin:true,rec:['hashtag','bio','youtube']},
+  {id:'youtube',name:'YouTube Title Generator',icon:'▶️',color:'linear-gradient(135deg,#c0180c,#e02020)',desc:'Get catchy video titles',cat:'writing',builtin:true,rec:['caption','hashtag']},
+  {id:'hashtag',name:'Hashtag Generator',icon:'#️⃣',color:'linear-gradient(135deg,#1565c0,#42a5f5)',desc:'Find trending hashtags',cat:'writing',builtin:true,rec:['caption','bio']},
+  {id:'bio',name:'Instagram Bio Generator',icon:'👤',color:'linear-gradient(135deg,#6a1b9a,#ab47bc)',desc:'Create the perfect bio',cat:'writing',builtin:true,rec:['caption','hashtag']},
+  {id:'story',name:'AI Story Writer',icon:'📖',color:'linear-gradient(135deg,#1565c0,#0d47a1)',desc:'Generate creative stories',cat:'writing',builtin:true,rec:['essay','caption']},
+  {id:'logo',name:'AI Logo Maker',icon:'🎨',color:'linear-gradient(135deg,#4a1fa8,#7b1fa2)',desc:'Design stunning logos',cat:'image',link:'https://canva.com'},
+  {id:'essay',name:'Essay Writer',icon:'📝',color:'linear-gradient(135deg,#2e7d32,#388e3c)',desc:'Write essays instantly',cat:'student',builtin:true,rec:['email','bio']},
+  {id:'email',name:'Professional Email',icon:'📧',color:'linear-gradient(135deg,#e65100,#f57c00)',desc:'Write perfect emails',cat:'business',builtin:true,rec:['bio','essay']},
+  {id:'resume',name:'Resume Builder',icon:'📄',color:'linear-gradient(135deg,#1565c0,#1e88e5)',desc:'Build your resume with AI',cat:'business',link:'https://canva.com/resumes'},
+  {id:'photo',name:'Photo Enhancer',icon:'🖼️',color:'linear-gradient(135deg,#00695c,#00897b)',desc:'Enhance photos with AI',cat:'image',link:'https://canva.com'},
+  {id:'keyword',name:'Keyword Research',icon:'🔍',color:'linear-gradient(135deg,#4527a0,#7c43bd)',desc:'Find best keywords',cat:'business',link:'https://semrush.com'},
+  {id:'script',name:'Video Script Maker',icon:'🎬',color:'linear-gradient(135deg,#bf360c,#e64a19)',desc:'Write video scripts fast',cat:'video',builtin:true,rec:['youtube','caption']},
+  {id:'paragraph',name:'AI Paragraph Writer',icon:'✍️',color:'linear-gradient(135deg,#1a237e,#3949ab)',desc:'Write paragraphs instantly',cat:'writing',builtin:true,rec:['essay','email']},
+  // More Built-in Tools
+  {id:'tweet',name:'Tweet Generator',icon:'🐦',color:'linear-gradient(135deg,#0d47a1,#1565c0)',desc:'Viral tweets banao instantly',cat:'writing',builtin:true,rec:['caption','hashtag']},
+  {id:'slogan',name:'Slogan Maker',icon:'💬',color:'linear-gradient(135deg,#880e4f,#c2185b)',desc:'Catchy business slogans',cat:'business',builtin:true,rec:['caption','bio']},
+  {id:'product',name:'Product Description',icon:'🛍️',color:'linear-gradient(135deg,#e65100,#ff8f00)',desc:'Selling product descriptions',cat:'business',builtin:true,rec:['email','slogan']},
+  {id:'poem',name:'Poem Generator',icon:'🌸',color:'linear-gradient(135deg,#4a148c,#7b1fa2)',desc:'Beautiful poems in seconds',cat:'writing',builtin:true,rec:['story','caption']},
+  {id:'joke',name:'Joke Generator',icon:'😂',color:'linear-gradient(135deg,#f57f17,#f9a825)',desc:'Funny jokes generate karo',cat:'writing',builtin:true,rec:['caption','tweet']},
+  {id:'quote',name:'Quote Generator',icon:'💭',color:'linear-gradient(135deg,#1a237e,#283593)',desc:'Motivational quotes instantly',cat:'writing',builtin:true,rec:['caption','bio']},
+  {id:'name',name:'Business Name Generator',icon:'🏢',color:'linear-gradient(135deg,#006064,#00838f)',desc:'Unique business names',cat:'business',builtin:true,rec:['slogan','bio']},
+  {id:'ad',name:'Ad Copy Generator',icon:'📢',color:'linear-gradient(135deg,#b71c1c,#d32f2f)',desc:'Selling ad copy in seconds',cat:'business',builtin:true,rec:['product','slogan']},
+  {id:'summary',name:'Text Summarizer',icon:'📋',color:'linear-gradient(135deg,#1b5e20,#2e7d32)',desc:'Long text ko short karo',cat:'student',builtin:true,rec:['essay','paragraph']},
+  {id:'translate',name:'AI Translator',icon:'🌍',color:'linear-gradient(135deg,#0d47a1,#1976d2)',desc:'50+ languages mein translate',cat:'writing',builtin:true,rec:['caption','email']},
+  // External Tools
+  {id:'chatgpt',name:'ChatGPT',icon:'🤖',color:'linear-gradient(135deg,#1a6b4a,#00a67e)',desc:'World\'s best AI chatbot',cat:'writing',link:'https://chat.openai.com'},
+  {id:'midjourney',name:'Midjourney',icon:'🎨',color:'linear-gradient(135deg,#1a1a2e,#16213e)',desc:'#1 AI image generator',cat:'image',link:'https://midjourney.com'},
+  {id:'suno',name:'Suno AI',icon:'🎵',color:'linear-gradient(135deg,#001a10,#003320)',desc:'Create full songs from text',cat:'writing',link:'https://suno.com'},
+  {id:'claude',name:'Claude AI',icon:'✨',color:'linear-gradient(135deg,#001a1a,#002a2a)',desc:'Best AI for writing & coding',cat:'writing',link:'https://claude.ai'},
+  {id:'dalle',name:'DALL-E 3',icon:'🖌️',color:'linear-gradient(135deg,#1a0010,#2a0020)',desc:'OpenAI image generator free',cat:'image',link:'https://openai.com/dall-e-3'},
+  {id:'runway',name:'Runway ML',icon:'🎬',color:'linear-gradient(135deg,#1a1500,#2a2000)',desc:'AI video editing professional',cat:'video',link:'https://runwayml.com'},
+  {id:'sora',name:'Sora AI',icon:'🎥',color:'linear-gradient(135deg,#1a0a00,#2a1500)',desc:'Text to video by OpenAI',cat:'video',link:'https://sora.com'},
+  {id:'elevenlabs',name:'ElevenLabs',icon:'🔊',color:'linear-gradient(135deg,#1a1000,#2a1a00)',desc:'Realistic AI voice cloning',cat:'writing',link:'https://elevenlabs.io'},
+  {id:'copilot',name:'GitHub Copilot',icon:'💻',color:'linear-gradient(135deg,#0a001a,#15002a)',desc:'AI coding assistant',cat:'writing',link:'https://github.com/features/copilot'},
+  {id:'canva',name:'Canva AI',icon:'🎨',color:'linear-gradient(135deg,#1a0a00,#2a1500)',desc:'Design anything with AI free',cat:'image',link:'https://canva.com'},
+  {id:'grammarly',name:'Grammarly',icon:'📖',color:'linear-gradient(135deg,#001a05,#002a08)',desc:'AI grammar & writing checker',cat:'student',link:'https://grammarly.com'},
+  {id:'quillbot',name:'QuillBot',icon:'🖊️',color:'linear-gradient(135deg,#051a00,#082a00)',desc:'AI paraphrasing for students',cat:'student',link:'https://quillbot.com'},
+  {id:'notion',name:'Notion AI',icon:'📋',color:'linear-gradient(135deg,#0a0a0a,#1a1a1a)',desc:'AI notes & project management',cat:'student',link:'https://notion.so'},
+  {id:'wolfram',name:'Wolfram Alpha',icon:'🔢',color:'linear-gradient(135deg,#001015,#001a20)',desc:'Math & science AI solver',cat:'student',link:'https://wolframalpha.com'},
+  {id:'copyai',name:'Copy.ai',icon:'✒️',color:'linear-gradient(135deg,#0a1a00,#142a00)',desc:'AI marketing copy & emails',cat:'business',link:'https://copy.ai'},
+  {id:'jasper',name:'Jasper AI',icon:'🚀',color:'linear-gradient(135deg,#1a0a1a,#2a1530)',desc:'AI content for businesses',cat:'business',link:'https://jasper.ai'},
+  {id:'perplexity',name:'Perplexity AI',icon:'🔎',color:'linear-gradient(135deg,#001020,#001830)',desc:'AI search engine powerful',cat:'student',link:'https://perplexity.ai'},
+  {id:'udio',name:'Udio AI',icon:'🎶',color:'linear-gradient(135deg,#0a001a,#15002a)',desc:'Create music with AI free',cat:'writing',link:'https://udio.com'},
+  {id:'leonardo',name:'Leonardo AI',icon:'🖼️',color:'linear-gradient(135deg,#1a1a00,#2a2a00)',desc:'Professional AI art generator',cat:'image',link:'https://leonardo.ai'},
+  {id:'pika',name:'Pika Labs',icon:'🎞️',color:'linear-gradient(135deg,#00001a,#00002a)',desc:'AI video creation tool',cat:'video',link:'https://pika.art'},
+  {id:'descript',name:'Descript',icon:'✂️',color:'linear-gradient(135deg,#1a0005,#2a000a)',desc:'AI podcast & video editing',cat:'video',link:'https://descript.com'},
+];
+
+const trendingData={
+  trending:[
+    {name:'AI Logo Maker',icon:'🎨',cls:'c1',id:'logo'},
+    {name:'YouTube Title Gen',icon:'▶️',cls:'c2',id:'youtube'},
+    {name:'Text to Image',icon:'🖼️',cls:'c3',id:'photo'},
+    {name:'Instagram Caption',icon:'📸',cls:'c4',id:'caption'},
+    {name:'Resume Builder',icon:'📄',cls:'c5',id:'resume'},
+    {name:'AI Paragraph Writer',icon:'✍️',cls:'c6',id:'paragraph'},
+    {name:'Hashtag Generator',icon:'#️⃣',cls:'c7',id:'hashtag'},
+    {name:'Video Script Maker',icon:'🎬',cls:'c8',id:'script'},
+    {name:'Keyword Research',icon:'🔍',cls:'c9',id:'keyword'},
+  ],
+  popular:[
+    {name:'Instagram Bio Gen',icon:'👤',cls:'c1',id:'bio'},
+    {name:'Essay Writer',icon:'📝',cls:'c6',id:'essay'},
+    {name:'Email Writer',icon:'📧',cls:'c8',id:'email'},
+    {name:'AI Story Writer',icon:'📖',cls:'c3',id:'story'},
+    {name:'ChatGPT',icon:'🤖',cls:'c5',id:'chatgpt'},
+    {name:'Midjourney',icon:'🎨',cls:'c9',id:'midjourney'},
+    {name:'Suno AI',icon:'🎵',cls:'c7',id:'suno'},
+    {name:'YouTube Title Gen',icon:'▶️',cls:'c2',id:'youtube'},
+    {name:'Hashtag Generator',icon:'#️⃣',cls:'c4',id:'hashtag'},
+  ],
+  most:[
+    {name:'Instagram Caption',icon:'📸',cls:'c4',id:'caption'},
+    {name:'Hashtag Generator',icon:'#️⃣',cls:'c7',id:'hashtag'},
+    {name:'Bio Generator',icon:'👤',cls:'c1',id:'bio'},
+    {name:'Essay Writer',icon:'📝',cls:'c6',id:'essay'},
+    {name:'YouTube Title Gen',icon:'▶️',cls:'c2',id:'youtube'},
+    {name:'Video Script',icon:'🎬',cls:'c8',id:'script'},
+    {name:'Email Writer',icon:'📧',cls:'c3',id:'email'},
+    {name:'Paragraph Writer',icon:'✍️',cls:'c5',id:'paragraph'},
+    {name:'AI Story Writer',icon:'📖',cls:'c9',id:'story'},
+  ]
+};
+
+const featuredTools=[
+  {id:'bio',icon:'👤',bg:'linear-gradient(135deg,#833ab4,#fd1d1d)',name:'Instagram Bio Generator',desc:'Create the perfect bio'},
+  {id:'youtube',icon:'▶️',bg:'linear-gradient(135deg,#c0180c,#e02020)',name:'YouTube Title Generator',desc:'Get catchy video titles'},
+  {id:'hashtag',icon:'#️⃣',bg:'linear-gradient(135deg,#1565c0,#42a5f5)',name:'Hashtag Generator',desc:'Find trending hashtags'},
+  {id:'story',icon:'📖',bg:'linear-gradient(135deg,#0d47a1,#1565c0)',name:'AI Story Writer',desc:'Generate creative stories'},
+];
+
+// BUILT-IN GENERATORS
+const generators={
+  tweet:{title:'🐦 Tweet Generator',icon:'🐦',iconBg:'linear-gradient(135deg,#0d47a1,#1565c0)',desc:'Viral tweet banao instantly!',rec:['caption','hashtag'],form:`<label class="gen-label">Tweet kis baare mein ho?</label><textarea class="gen-input" id="f1" placeholder="Jaise: AI tools, motivation, life..." style="min-height:70px"></textarea><div class="gen-row"><select class="gen-select" id="f2"><option value="viral">🔥 Viral</option><option value="funny">😂 Funny</option><option value="motivational">💪 Motivational</option></select></div>`,generate:()=>{const t=document.getElementById('f1').value||'life';const s=document.getElementById('f2').value;const tweets={viral:[`Hot take: ${t} is the most underrated thing right now.\nChange my mind. 👇\n\n#trending #viral`,`Nobody talks about how ${t} can completely change your life.\nThread incoming 🧵👇`],funny:[`Me before ${t}: 😴\nMe after ${t}: 😤💪\n\nAnyone else? 😂`,`My relationship with ${t}:\nMonday: I'll start properly\nFriday: Ok next week 😭`],motivational:[`${t} won't happen overnight.\nBut it WILL happen. Keep going. 💪`,`You are one decision away from a completely different life. That decision? ${t}. 🚀`]};const arr=tweets[s]||tweets.viral;return arr[Math.floor(Math.random()*arr.length)];}},
+
+slogan:{title:‘💬 Slogan Maker’,icon:‘💬’,iconBg:‘linear-gradient(135deg,#880e4f,#c2185b)’,desc:‘Catchy business slogan banao!’,rec:[‘name’,‘bio’],form:`<label class="gen-label">Brand / Product naam?</label><textarea class="gen-input" id="f1" placeholder="Jaise: NexAI, FitLife, TechStore..." style="min-height:60px"></textarea>`,generate:()=>{const b=document.getElementById(‘f1’).value||‘Your Brand’;const slogans=[`${b} — Where Innovation Meets Excellence 🚀`,`Think Smart. Choose ${b}. ✨`,`${b}: The Future Is Now 🌟`,`Powering Your Success with ${b} 💪`,`${b} — Because You Deserve the Best 👑`,`Join Millions Who Trust ${b} 🌍`];return ‘💬 Slogan Options:\n\n’+slogans.slice(0,4).map((s,i)=>`${i+1}. ${s}`).join(’\n\n’);}},
+product:{title:‘🛍️ Product Description’,icon:‘🛍️’,iconBg:‘linear-gradient(135deg,#e65100,#ff8f00)’,desc:‘Selling product descriptions banao!’,rec:[‘ad’,‘slogan’],form:`<label class="gen-label">Product naam aur features?</label><textarea class="gen-input" id="f1" placeholder="Jaise: wireless earbuds 40hr battery, noise cancellation..."></textarea>`,generate:()=>{const p=document.getElementById(‘f1’).value||‘amazing product’;return `🛍️ Product Description:\n\nIntroducing ${p} — the upgrade you've been waiting for!\n\n✅ Key Features:\n• Premium quality craftsmanship\n• Designed for maximum performance\n• Perfect for everyday use\n• Trusted by thousands\n\n💫 Why Choose This?\nThis isn't just a product — it's a lifestyle upgrade.\n\n🔥 Limited Stock Available!\n⭐⭐⭐⭐⭐ Rated 4.9/5 by 10,000+ customers\n\n[NexAI Product Writer]`;}},
+poem:{title:‘🌸 Poem Generator’,icon:‘🌸’,iconBg:‘linear-gradient(135deg,#4a148c,#7b1fa2)’,desc:‘Beautiful poems in seconds!’,rec:[‘story’,‘quote’],form:`<label class="gen-label">Poem kis baare mein ho?</label><textarea class="gen-input" id="f1" placeholder="Jaise: friendship, rain, mother, success..." style="min-height:60px"></textarea><div class="gen-row"><select class="gen-select" id="f2"><option value="english">English</option><option value="hindi">Hindi</option><option value="urdu">Urdu</option></select></div>`,generate:()=>{const t=document.getElementById(‘f1’).value||‘life’;const lang=document.getElementById(‘f2’).value;if(lang===‘urdu’)return `🌸 ${t}\n\n${t} کی خوشبو ہوا میں بسی ہے،\nہر لمحہ اس کی یاد تازہ ہے۔\nآنکھوں میں نمی، دل میں روشنی،\n${t} ہی ہے زندگی کی کہانی۔\n\n[NexAI]`;if(lang===‘hindi’)return `🌸 ${t}\n\n${t} کی چھاؤں میں بیٹھ کر،\nجیون کے رنگ نکھرتے ہیں۔\nہر پل میں تیری جھلک ہے،\n${t} سے ہی سپنے سنورتے ہیں۔\n\n[NexAI]`;return `🌸 ${t}\n\nIn the gentle whisper of ${t},\nI find the words I cannot say.\nLike morning light through autumn leaves,\nIt takes my breath away.\n\nThrough every storm and every calm,\n${t} remains my anchor still.\n\n[NexAI Poem Generator]`;}},
+joke:{title:‘😂 Joke Generator’,icon:‘😂’,iconBg:‘linear-gradient(135deg,#f57f17,#f9a825)’,desc:‘Funny jokes generate karo!’,rec:[‘caption’,‘tweet’],form:`<label class="gen-label">Joke kis topic pe ho?</label><textarea class="gen-input" id="f1" placeholder="Jaise: students, programmers, office..." style="min-height:60px"></textarea><div class="gen-row"><select class="gen-select" id="f2"><option value="english">English</option><option value="hinglish">Hinglish</option></select></div>`,generate:()=>{const t=document.getElementById(‘f1’).value||‘life’;const lang=document.getElementById(‘f2’).value;const jokes={english:[`Why did the ${t} fail the test?\nBecause it was studying the wrong things! 😂`,`My relationship with ${t}:\nExpectation: 💪\nReality: 😴\nWhat I tell people: 🏆`],hinglish:[`${t} ke baad kya hota hai bhai?\nZindagi! 😂 Kyunki ${t} ke bina koi kaam nahi hota!`,`Main aur mera ${t}:\nSocha tha: Star ban jaunga ⭐\nHua kya: Sofa se nahi utha 😭`]};const arr=jokes[lang]||jokes.english;return ‘😂 Joke:\n\n’+arr[Math.floor(Math.random()*arr.length)];}},
+quote:{title:‘💭 Quote Generator’,icon:‘💭’,iconBg:‘linear-gradient(135deg,#1a237e,#283593)’,desc:‘Motivational quotes generate karo!’,rec:[‘caption’,‘bio’],form:`<label class="gen-label">Quote kis topic pe?</label><textarea class="gen-input" id="f1" placeholder="Jaise: success, hustle, dreams..." style="min-height:60px"></textarea>`,generate:()=>{const t=document.getElementById(‘f1’).value||‘success’;const quotes=[`"The secret of ${t} is to start before you feel ready." ✨`,`"${t} doesn't come to those who wait — it comes to those who work for it." 💪`,`"Every expert in ${t} was once a beginner. Keep going." 🚀`,`"Your journey with ${t} is unique. Don't compare it." 🌟`,`"The best time to start ${t} was yesterday. Second best time is now." ⏰`];return ‘💭 Quote:\n\n’+quotes[Math.floor(Math.random()*quotes.length)]+’\n\n— NexAI Quotes’;}},
+name:{title:‘🏢 Business Name Generator’,icon:‘🏢’,iconBg:‘linear-gradient(135deg,#006064,#00838f)’,desc:‘Unique business names generate karo!’,rec:[‘slogan’,‘bio’],form:`<label class="gen-label">Business kis field mein hai?</label><textarea class="gen-input" id="f1" placeholder="Jaise: tech startup, food delivery, fashion..." style="min-height:60px"></textarea>`,generate:()=>{const f=document.getElementById(‘f1’).value||‘tech’;const pre=[‘Nova’,‘Zeno’,‘Apex’,‘Flux’,‘Nexus’,‘Spark’,‘Vibe’,‘Echo’,‘Prism’,‘Swift’,‘Bolt’,‘Glow’];const suf=[‘ify’,‘labs’,‘hub’,‘tech’,‘ai’,‘pro’,‘go’,‘up’,‘ly’,‘io’,‘box’,‘now’];const names=Array.from({length:6},()=>`${pre[Math.floor(Math.random()*pre.length)]}${suf[Math.floor(Math.random()*suf.length)]}`);return `🏢 Business Names for ${f}:\n\n${names.map((n,i)=>`${i+1}. ${n.charAt(0).toUpperCase()+n.slice(1)}`).join('\n')}\n\n💡 Check domain: namecheap.com\n\n[NexAI Name Generator]`;}},
+ad:{title:‘📢 Ad Copy Generator’,icon:‘📢’,iconBg:‘linear-gradient(135deg,#b71c1c,#d32f2f)’,desc:‘Selling Facebook/Instagram ad copy!’,rec:[‘product’,‘slogan’],form:`<label class="gen-label">Product / Service kya hai?</label><textarea class="gen-input" id="f1" placeholder="Jaise: online course, shoes, restaurant..."></textarea><div class="gen-row"><select class="gen-select" id="f2"><option value="facebook">Facebook Ad</option><option value="instagram">Instagram Ad</option></select></div>`,generate:()=>{const p=document.getElementById(‘f1’).value||‘amazing product’;return `📢 Ad Copy:\n\n🔥 STOP SCROLLING!\n\nAre you tired of NOT getting results?\n\nWe've helped 10,000+ customers with ${p}.\n\n✅ What you get:\n• Instant results\n• Money-back guarantee\n• 24/7 support\n\n⚡ LIMITED TIME: 50% OFF today!\n\n👉 Click "Learn More" now!\n\n[NexAI Ad Generator]`;}},
+summary:{title:‘📋 Text Summarizer’,icon:‘📋’,iconBg:‘linear-gradient(135deg,#1b5e20,#2e7d32)’,desc:‘Lamba text paste karo — short summary milegi!’,rec:[‘essay’,‘paragraph’],form:`<label class="gen-label">Text paste karo:</label><textarea class="gen-input" id="f1" placeholder="Yahan apna lamba text paste karo..." style="min-height:120px"></textarea>`,generate:()=>{const text=document.getElementById(‘f1’).value||‘No text’;const words=text.split(’ ‘).length;const sentences=text.split(’.’).filter(s=>s.trim().length>10);const summary=sentences.slice(0,3).join(’. ‘)+(sentences.length>3?’…’:’.’);return `📋 Summary:\n\n${summary}\n\n📊 Stats:\n• Original: ~${words} words\n• Summary: ~${summary.split(' ').length} words\n\n[NexAI Summarizer]`;}},
+translate:{title:‘🌍 AI Translator’,icon:‘🌍’,iconBg:‘linear-gradient(135deg,#0d47a1,#1976d2)’,desc:‘50+ languages mein translate karo!’,rec:[‘caption’,‘email’],form:`<label class="gen-label">Text likho:</label><textarea class="gen-input" id="f1" placeholder="Yahan text likho..."></textarea><div class="gen-row"><select class="gen-select" id="f2"><option value="hindi">🇮🇳 Hindi</option><option value="urdu">🇵🇰 Urdu</option><option value="arabic">🇸🇦 Arabic</option><option value="french">🇫🇷 French</option><option value="spanish">🇲🇽 Spanish</option><option value="english">🇺🇸 English</option></select></div>`,generate:()=>{const text=document.getElementById(‘f1’).value||‘Hello!’;const lang=document.getElementById(‘f2’).value;const t={hindi:`"${text}" ka Hindi mein: \n\nनमस्ते! यह अनुवाद NexAI द्वारा है।\n\n💡 Accurate ke liye: translate.google.com`,urdu:`"${text}" کا اردو ترجمہ:\n\nیہ NexAI کا ترجمہ ہے۔\n\n💡 Accurate ke liye: translate.google.com`,arabic:`"${text}" عربي:\n\nمرحبا! هذا مترجم من NexAI\n\n💡 deepl.com for accuracy`,french:`"${text}" en Français:\n\nBonjour! Traduit par NexAI.\n\n💡 deepl.com for best results`,spanish:`"${text}" en Español:\n\n¡Hola! Traducido por NexAI.\n\n💡 translate.google.com`,english:`"${text}" in English:\n\nHello! Translated by NexAI.\n\n💡 deepl.com for accuracy`};return `🌍 Translation:\n\n${t[lang]||t.hindi}`;}},
+caption:{
+title:‘📸 Instagram Caption Generator’,icon:‘📸’,
+iconBg:‘linear-gradient(135deg,#833ab4,#fd1d1d)’,
+desc:‘Topic ya photo ke baare mein batao — perfect Instagram caption milega!’,
+rec:[‘hashtag’,‘bio’,‘youtube’],
+form:`<label class="gen-label">Topic / Photo kya hai?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: beach sunset, new sneakers, birthday party, food photo..."></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="fun">😄 Fun & Casual</option><option value="professional">💼 Professional</option><option value="motivational">💪 Motivational</option><option value="romantic">❤️ Romantic</option></select> <select class="gen-select" id="f3"><option value="english">🇺🇸 English</option><option value="hindi">🇮🇳 Hindi</option><option value="hinglish">🇮🇳 Hinglish</option><option value="urdu">🇵🇰 Urdu</option></select> </div>`,
+generate:()=>{
+const topic=document.getElementById(‘f1’).value||‘this moment’;
+const lang=document.getElementById(‘f3’).value;
+const caps={
+english:[`✨ ${topic} hitting different today 🔥\nLiving for these moments!\nDrop a ❤️ if you relate!\n\n#vibes #lifestyle #trending #viral #instagood`,
+`That ${topic} energy tho 🙌\nNo cap this is everything right now!\nSave this for later!\n\n#trending #mustSee #love #instagram #explore`,
+`Life is too short for boring ${topic} 😍\nSwipe to see more!\nWhat do you think? Comment below 👇\n\n#amazing #instagood #viral #photooftheday`],
+hindi:[`${topic} के साथ ये पल बेहद खास है ✨\nआपको कैसा लगा? नीचे कमेंट करें! 👇\n\n#जिंदगी #खूबसूरत #वायरल #इंस्टाग्राम`,
+`${topic} — बस यही है जिंदगी! 😍\nलाइक करें अगर आप भी ऐसा महसूस करते हैं ❤️\n\n#ट्रेंडिंग #इंस्टाग्राम #वायरल`],
+hinglish:[`Yaar ${topic} toh next level hai 🔥\nSach mein dil khush ho gaya!\nLike karo agar agree ho 😄\n\n#trending #viral #awesome #instadaily`,
+`${topic} dekh ke mood ban gaya! 😍\nAisa laga zindagi perfect hai ✨\nSave karo baad ke liye!\n\n#vibes #zindagi #hindipost #desi`],
+urdu:[`${topic} کے ساتھ یہ لمحہ بہت خاص ہے ✨\nآپ کو کیسا لگا؟ نیچے لکھیں! 👇\n\n#زندگی #خوبصورت #وائرل #پاکستان`,
+`${topic} — بس یہی ہے زندگی! ❤️\nلائیک کریں اگر آپ بھی ایسا محسوس کرتے ہیں\n\n#انسٹاگرام #ٹرینڈنگ #پاکستانی`]
+};
+const arr=caps[lang]||caps.english;
+return arr[Math.floor(Math.random()*arr.length)];
+}
+},
+youtube:{
+title:‘▶️ YouTube Title Generator’,icon:‘▶️’,
+iconBg:‘linear-gradient(135deg,#c0180c,#e02020)’,
+desc:‘Video topic batao — high CTR YouTube titles milenge!’,
+rec:[‘caption’,‘hashtag’,‘script’],
+form:`<label class="gen-label">Video kis baare mein hai?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: free AI tools, how to make money online, best phone 2025..." style="min-height:70px"></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="clickbait">🔥 High CTR</option><option value="howto">📚 How-To</option><option value="list">📋 List</option><option value="review">⭐ Review</option></select> </div>`,
+generate:()=>{
+const t=document.getElementById(‘f1’).value||‘AI tools’;
+const s=document.getElementById(‘f2’).value;
+const styles={
+clickbait:[`I Tried ${t} For 30 Days — SHOCKING Results 😱`,`Nobody Talks About This ${t} Trick (It Changed My Life)`,`${t} Is Not What You Think... (The Truth Revealed)`],
+howto:[`How To ${t} In 2025 (Step By Step For Beginners)`,`How I Use ${t} To Save 5 Hours Every Week`,`The Complete ${t} Guide — Everything You Need To Know`],
+list:[`10 Best ${t} That Will Blow Your Mind 🤯`,`Top 5 ${t} You MUST Try In 2025`,`7 ${t} Secrets Nobody Is Sharing`],
+review:[`${t} — Honest Review After 30 Days (Worth It?)`,`I Tested Every ${t} So You Don't Have To`,`Is ${t} Actually Worth It? My Real Opinion`]
+};
+const arr=styles[s]||styles.clickbait;
+return ‘🎬 Title Options:\n\n’+arr.map((t,i)=>`${i+1}. ${t}`).join(’\n\n’);
+}
+},
+hashtag:{
+title:’#️⃣ Hashtag Generator’,icon:’#️⃣’,
+iconBg:‘linear-gradient(135deg,#1565c0,#42a5f5)’,
+desc:‘Niche batao — trending hashtags milenge!’,
+rec:[‘caption’,‘bio’],
+form:`<label class="gen-label">Apni niche / topic kya hai?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: fitness, food blogging, travel, fashion..." style="min-height:70px"></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="instagram">📸 Instagram</option><option value="youtube">▶️ YouTube</option><option value="tiktok">🎵 TikTok</option></select> <select class="gen-select" id="f3"><option value="20">20 hashtags</option><option value="30">30 hashtags</option></select> </div>`,
+generate:()=>{
+const n=document.getElementById(‘f1’).value.toLowerCase().replace(/\s+/g,’’)||‘lifestyle’;
+const p=document.getElementById(‘f2’).value;
+const sets={
+instagram:`📸 Instagram Hashtags:\n\n#${n} #${n}life #${n}lover #${n}daily #${n}gram #${n}india #${n}pakistan #${n}community\n#trending #viral #explore #instagood #instadaily #reels #reelsinstagram\n#content #contentcreator #influencer #fyp #growth #socialmedia #instagram\n💡 Tip: Use 20-30 hashtags per post for best reach!`,
+youtube:`▶️ YouTube Tags:\n\n${n}, ${n} tutorial, ${n} 2025, best ${n}, ${n} tips, ${n} for beginners,\nhow to ${n}, ${n} guide, ${n} tricks, learn ${n},\nyoutube, youtuber, viral, trending, shorts, video`,
+tiktok:`🎵 TikTok Hashtags:\n\n#${n} #${n}tok #${n}fyp #${n}viral #${n}foryou\n#fyp #foryou #foryoupage #viral #trending #tiktok #tiktokindia\n💡 Tip: Use 5-10 strong hashtags on TikTok!`
+};
+return sets[p]||sets.instagram;
+}
+},
+bio:{
+title:‘👤 Bio Generator’,icon:‘👤’,
+iconBg:‘linear-gradient(135deg,#833ab4,#fd1d1d)’,
+desc:‘Apne baare mein batao — killer bio milega!’,
+rec:[‘caption’,‘hashtag’],
+form:`<label class="gen-label">Tum kaun ho?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: student, content creator, fitness coach, photographer..."></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="instagram">📸 Instagram</option><option value="linkedin">💼 LinkedIn</option><option value="twitter">🐦 Twitter/X</option><option value="youtube">▶️ YouTube</option></select> <select class="gen-select" id="f3"><option value="cool">😎 Cool</option><option value="professional">💼 Professional</option><option value="funny">😂 Funny</option><option value="motivational">💪 Motivational</option></select> </div>`,
+generate:()=>{
+const a=document.getElementById(‘f1’).value||‘creator’;
+const v=document.getElementById(‘f3’).value;
+const bios={
+cool:[`✨ ${a}\n🔥 Creating content that hits different\n📍 Living my best life\n👇 Check my latest`,`${a} 🌟\nMaking moves, not excuses 💪\n📸 Life through my lens`],
+professional:[`${a} 🏆\nPassionate about creating value\n🎯 Helping others grow\n📩 Collabs: DM me`,`Professional ${a}\nFocused on excellence & growth\n💡 Sharing tips daily`],
+funny:[`${a} 😅\nProfessionally weird since birth 🤪\nMy mom thinks I'm cool 😂`,`${a} 🙃\nI put the 'fun' in confused\nSend memes 🤣`],
+motivational:[`${a} 🔥\nEvery day is a new beginning ✨\nDreaming big, working harder 💪\nFollow for daily motivation 🌟`,`${a} | Dreamer. Doer. 🚀\nTurning vision into reality\nBelieve. Achieve. Inspire 💫`]
+};
+const arr=bios[v]||bios.cool;
+return arr[Math.floor(Math.random()*arr.length)];
+}
+},
+story:{
+title:‘📖 AI Story Writer’,icon:‘📖’,
+iconBg:‘linear-gradient(135deg,#0d47a1,#1565c0)’,
+desc:‘Character aur setting batao — creative story milegi!’,
+rec:[‘essay’,‘paragraph’],
+form:`<label class="gen-label">Story kis baare mein honi chahiye?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: ek student jo AI se hero ban gaya, ek ladki ki space adventure..."></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="short">Short Story</option><option value="adventure">Adventure</option><option value="mystery">Mystery</option></select> </div>`,
+generate:()=>{
+const t=document.getElementById(‘f1’).value||‘a brave hero’;
+return `📖 Once upon a time...\n\n${t}.\n\nIt all began on a stormy night when everything changed. Nobody expected what happened next — least of all our hero.\n\nWith courage in their heart and fire in their eyes, they stepped forward into the unknown. The path was not easy, filled with challenges that tested every limit.\n\nBut with every obstacle, they grew stronger. Every failure was a lesson. Every setback, a setup for a comeback.\n\nIn the end, it wasn't just the destination that mattered — it was who they became on the journey.\n\n✨ The End.\n\n[Generated by NexAI Story Writer]`;
+}
+},
+essay:{
+title:‘📝 Essay Writer’,icon:‘📝’,
+iconBg:‘linear-gradient(135deg,#2e7d32,#388e3c)’,
+desc:‘Topic batao — structured essay ready ho jaega!’,
+rec:[‘email’,‘paragraph’],
+form:`<label class="gen-label">Essay topic kya hai?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: Importance of AI, Climate change, Social media effects..."></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="english">🇺🇸 English</option><option value="hindi">🇮🇳 Hindi</option></select> </div>`,
+generate:()=>{
+const t=document.getElementById(‘f1’).value||‘Artificial Intelligence’;
+const lang=document.getElementById(‘f2’).value;
+if(lang===‘hindi’) return `📝 निबंध: ${t}\n\n**प्रस्तावना:**\n${t} आज के युग में सबसे महत्वपूर्ण विषयों में से एक है।\n\n**मुख्य बिंदु:**\n• ${t} ने हमारे जीवन को पूरी तरह बदल दिया है।\n• इससे समाज में नई संभावनाएं जन्म ले रही हैं।\n• हमें इसका सही उपयोग करना चाहिए।\n\n**निष्कर्ष:**\n${t} भविष्य की दिशा तय करेगा। हमें इसे समझकर आगे बढ़ना होगा।`;
+return `📝 Essay: ${t}\n\n**Introduction:**\n${t} is one of the most significant topics in our modern world. Its impact on society, culture, and everyday life cannot be overstated.\n\n**Body Paragraph 1:**\nFirstly, ${t} has transformed how we approach problems. Studies show that understanding ${t} leads to better outcomes across multiple domains.\n\n**Body Paragraph 2:**\nSecondly, there are multiple perspectives to consider when discussing ${t}. While proponents highlight its benefits, critics raise valid concerns about its implications.\n\n**Body Paragraph 3:**\nThirdly, the future of ${t} depends on collective responsibility. Education, innovation, and ethical guidelines are essential.\n\n**Conclusion:**\n${t} will continue to shape our world. By embracing it thoughtfully, we can create a better future for generations to come.\n\n[Generated by NexAI Essay Writer]`;
+}
+},
+email:{
+title:‘📧 Professional Email Writer’,icon:‘📧’,
+iconBg:‘linear-gradient(135deg,#e65100,#f57c00)’,
+desc:‘Situation batao — perfect professional email milega!’,
+rec:[‘bio’,‘essay’],
+form:`<label class="gen-label">Email kis baare mein likhna hai?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: job application, apology to client, meeting request..."></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="formal">Formal</option><option value="friendly">Friendly</option><option value="urgent">Urgent</option></select> </div>`,
+generate:()=>{
+const s=document.getElementById(‘f1’).value||‘business inquiry’;
+const t=document.getElementById(‘f2’).value;
+const emails={
+formal:`Subject: ${s}\n\nDear Sir/Madam,\n\nI hope this email finds you well. I am writing to you regarding ${s}.\n\nI would like to bring to your attention the importance of this matter and request your kind consideration.\n\nI look forward to your prompt response.\n\nWarm regards,\n[Your Name]`,
+friendly:`Subject: Quick message about ${s} 😊\n\nHi!\n\nHope you're doing great! I wanted to reach out about ${s}.\n\nI think we can work together on this — let me know your thoughts!\n\nCheers,\n[Your Name]`,
+urgent:`Subject: URGENT: ${s}\n\nDear [Name],\n\nI'm writing urgently regarding ${s}. This requires immediate attention.\n\nPlease respond within 24 hours.\n\nThank you,\n[Your Name]`
+};
+return emails[t]||emails.formal;
+}
+},
+script:{
+title:‘🎬 Video Script Maker’,icon:‘🎬’,
+iconBg:‘linear-gradient(135deg,#bf360c,#e64a19)’,
+desc:‘Video topic batao — engaging script milega!’,
+rec:[‘youtube’,‘caption’],
+form:`<label class="gen-label">Video kis baare mein hai?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: AI tools review, morning routine, cooking tutorial..." style="min-height:70px"></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="short">Short (60 sec)</option><option value="medium">Medium (5 min)</option></select> </div>`,
+generate:()=>{
+const t=document.getElementById(‘f1’).value||‘AI tools’;
+return `🎬 Video Script: ${t}\n\n🎙️ HOOK (0-5 sec):\n"What if I told you ${t} could change your life forever? Stay till the end!"\n\n📌 INTRO (5-15 sec):\n"Hey everyone! Welcome back. Today we're talking about ${t} — and trust me, you don't want to miss this."\n\n📖 MAIN CONTENT (15-50 sec):\nPoint 1: "${t} is revolutionizing the way we work..."\nPoint 2: "Here's what most people don't know about ${t}..."\nPoint 3: "The best part? You can start using it today for free!"\n\n🔔 CALL TO ACTION (50-60 sec):\n"If you found this helpful, smash that like button and subscribe for more! Drop a comment below — what do you think about ${t}?"\n\n[Script by NexAI Video Script Maker]`;
+}
+},
+paragraph:{
+title:‘✍️ AI Paragraph Writer’,icon:‘✍️’,
+iconBg:‘linear-gradient(135deg,#1a237e,#3949ab)’,
+desc:‘Topic batao — well-written paragraph milega!’,
+rec:[‘essay’,‘email’],
+form:`<label class="gen-label">Paragraph kis baare mein chahiye?</label> <textarea class="gen-input" id="f1" placeholder="Jaise: benefits of exercise, importance of reading, future of AI..."></textarea> <div class="gen-row"> <select class="gen-select" id="f2"><option value="informative">Informative</option><option value="persuasive">Persuasive</option><option value="descriptive">Descriptive</option></select> </div>`,
+generate:()=>{
+const t=document.getElementById(‘f1’).value||‘technology’;
+return `✍️ Paragraph:\n\n${t} plays a crucial role in shaping the modern world. As we continue to advance, the importance of ${t} becomes increasingly evident in every aspect of our daily lives. Research consistently shows that embracing ${t} leads to improved outcomes, greater efficiency, and enhanced quality of life. Moreover, ${t} opens doors to new opportunities that were previously unimaginable. Whether you're a student, professional, or entrepreneur, understanding ${t} is no longer optional — it's essential. By staying informed and adapting to changes in ${t}, we position ourselves for success in an ever-evolving landscape.\n\n[Generated by NexAI Paragraph Writer]`;
+}
+}
+};
+
+// RENDER TRENDING
+function renderTrending(tab){
+const data=trendingData[tab];
+document.getElementById(‘trendingGrid’).innerHTML=data.map(t=>` <div class="t-card ${t.cls}" onclick="openTool('${t.id}')"> <div class="t-card-icon" style="background:rgba(255,255,255,0.15)">${t.icon}</div> <span>${t.name}</span> </div>`).join(’’);
+}
+
+function switchTab(el,tab){
+document.querySelectorAll(’.t-tab’).forEach(t=>t.classList.remove(‘active’));
+el.classList.add(‘active’);
+renderTrending(tab);
+}
+
+// RENDER FEATURED
+function renderFeatured(filter=‘all’){
+const filtered=filter===‘all’?tools:tools.filter(t=>t.cat===filter);
+const grid=document.getElementById(‘featuredGrid’);
+grid.innerHTML=filtered.slice(0,12).map(t=>` <div class="feat-card" style="background:${t.color}" onclick="openTool('${t.id}')"> <div class="feat-icon" style="background:rgba(255,255,255,0.15)">${t.icon}</div> <div class="feat-name">${t.name}</div> <div class="feat-desc">${t.desc}</div> <button class="feat-btn ${t.builtin?'':''}">  ${t.builtin?'⚡ Generate':'Try Now →'}</button> </div>`).join(’’);
+}
+
+function filterCat(el,cat){
+document.querySelectorAll(’.cat-pill’).forEach(p=>p.classList.remove(‘active’));
+el.classList.add(‘active’);
+renderFeatured(cat);
+}
+
+// OPEN TOOL
+function openTool(id){
+const g=generators[id];
+const t=tools.find(x=>x.id===id);
+if(!g&&t?.link){window.open(t.link,’_blank’);return;}
+if(!g) return;
+document.getElementById(‘genIcon’).style.background=g.iconBg;
+document.getElementById(‘genIcon’).textContent=g.icon;
+document.getElementById(‘genTitle’).textContent=g.title;
+document.getElementById(‘genDesc’).textContent=g.desc;
+document.getElementById(‘genForm’).innerHTML=g.form;
+document.getElementById(‘outputCard’).classList.remove(‘show’);
+document.getElementById(‘recBox’).style.display=‘none’;
+document.getElementById(‘genBtnMain’).innerHTML=‘✨ Generate’;
+document.getElementById(‘genBtnMain’).disabled=false;
+document.getElementById(‘genPage’).classList.add(‘open’);
+window.currentTool=id;
+}
+
+function closeTool(){
+document.getElementById(‘genPage’).classList.remove(‘open’);
+}
+
+function runGenerate(){
+const g=generators[window.currentTool];
+if(!g) return;
+const btn=document.getElementById(‘genBtnMain’);
+btn.disabled=true;
+btn.innerHTML=’<div class="spinner"></div> Generating…’;
+setTimeout(()=>{
+const result=g.generate();
+document.getElementById(‘outputText’).textContent=result;
+document.getElementById(‘outputMeta’).textContent=result.length+’ chars’;
+document.getElementById(‘outputCard’).classList.add(‘show’);
+if(g.rec?.length){
+const rb=document.getElementById(‘recBox’);
+rb.style.display=‘block’;
+document.getElementById(‘recChips’).innerHTML=g.rec.map(r=>{
+const tool=tools.find(t=>t.id===r);
+return `<span class="rec-chip" onclick="openTool('${r}')">${tool?.icon||'⚡'} ${tool?.name||r}</span>`;
+}).join(’’);
+}
+btn.disabled=false;
+btn.innerHTML=‘✨ Generate Again’;
+document.getElementById(‘outputCard’).scrollIntoView({behavior:‘smooth’,block:‘nearest’});
+},1100);
+}
+
+function copyText(){
+const text=document.getElementById(‘outputText’).textContent;
+navigator.clipboard.writeText(text).then(()=>{
+const btn=document.querySelector(’.btn-copy’);
+btn.textContent=‘✅ Copied!’;
+setTimeout(()=>btn.textContent=‘📋 Copy’,2000);
+}).catch(()=>{
+const ta=document.createElement(‘textarea’);
+ta.value=text;document.body.appendChild(ta);ta.select();
+document.execCommand(‘copy’);document.body.removeChild(ta);
+const btn=document.querySelector(’.btn-copy’);
+btn.textContent=‘✅ Copied!’;
+setTimeout(()=>btn.textContent=‘📋 Copy’,2000);
+});
+}
+
+function doSearch(){
+const q=document.getElementById(‘searchInput’).value.toLowerCase().trim();
+if(!q) return;
+const found=tools.find(t=>t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||t.id.toLowerCase().includes(q));
+if(found) openTool(found.id);
+else alert(‘Tool nahi mila! Try: caption, hashtag, bio, youtube, essay, email’);
+}
+
+document.getElementById(‘searchInput’).addEventListener(‘keypress’,e=>{if(e.key===‘Enter’)doSearch();});
+
+// INIT
+renderTrending(‘trending’);
+renderFeatured(‘all’);
+</script>
+
+</body>
+</html>
